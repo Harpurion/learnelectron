@@ -7,6 +7,18 @@ function createWindow () {
   const mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
+    x: 0,
+    y: 0,
+    minHeight: 500,
+    minWidth: 500,
+    //resizable: false,
+    //movable: false, 
+    //minimizable: false, 
+    //closable: false, 
+    //fullscreen: true, 
+    title: 'Hello Artur!',
+    //frame: false, 
+    //skipTaskbar: true, 
     webPreferences: {
       preload: path.join(__dirname, 'preload.js')
     }
@@ -16,7 +28,7 @@ function createWindow () {
   mainWindow.loadFile('index.html')
 
   // Open the DevTools.
-  // mainWindow.webContents.openDevTools()
+  mainWindow.webContents.openDevTools()
 }
 
 // This method will be called when Electron has finished
